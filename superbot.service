@@ -6,15 +6,15 @@ Wants=network-online.target
 [Service]
 Type=simple
 User=root
-WorkingDirectory=/root/superbot
+WorkingDirectory=%h/superbot
 Environment=PYTHONUNBUFFERED=1
-Environment=PATH=/root/superbot/.venv/bin:/usr/local/bin:/usr/bin:/bin
-EnvironmentFile=/root/superbot/.env
-ExecStart=/root/superbot/.venv/bin/python /root/superbot/main.py --continuous
+Environment=PATH=%h/superbot/.venv/bin:/usr/local/bin:/usr/bin:/bin
+EnvironmentFile=%h/superbot/.env
+ExecStart=%h/superbot/.venv/bin/python %h/superbot/main.py --continuous
 Restart=always
 RestartSec=60
-StandardOutput=append:/root/superbot/superbot.log
-StandardError=append:/root/superbot/superbot.log
+StandardOutput=append:%h/superbot/superbot.log
+StandardError=append:%h/superbot/superbot.log
 
 [Install]
 WantedBy=multi-user.target
